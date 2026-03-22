@@ -1,4 +1,4 @@
-# Dog API — Suite de Testes Automatizados
+# Dog API — Testes automatizados
 
 [![Dog API Tests](https://img.shields.io/badge/API-Dog%20CEO-brightgreen)](https://dog.ceo/dog-api)
 [![Java](https://img.shields.io/badge/Java-11-orange)](https://openjdk.org/projects/jdk/11/)
@@ -7,23 +7,8 @@
 [![TestNG](https://img.shields.io/badge/TestNG-7.9.0-red)](https://testng.org/)
 [![Allure](https://img.shields.io/badge/Allure-2.25.0-yellow)](https://allurereport.org/)
 
-Suite de testes de API automatizados desenvolvida para o processo seletivo de QA.  
+Suite de testes de API automatizados.
 Cobre os endpoints da [Dog API](https://dog.ceo/dog-api/documentation) com foco em contrato, dados, erros e performance.
-
----
-
-## Sumário
-
-- [Tecnologias](#tecnologias)
-- [Pré-requisitos](#pré-requisitos)
-- [Estrutura do Projeto](#estrutura-do-projeto)
-- [Endpoints Testados](#endpoints-testados)
-- [Mapa de Casos de Teste](#mapa-de-casos-de-teste)
-- [Configuração do Ambiente](#configuração-do-ambiente)
-- [Executando os Testes](#executando-os-testes)
-- [Relatório Allure](#relatório-allure)
-- [Pipeline CI/CD](#pipeline-cicd)
-- [Decisões Técnicas](#decisões-técnicas)
 
 ---
 
@@ -104,7 +89,7 @@ dog-api-tests/
 
 ---
 
-## Mapa de Casos de Teste
+## Casos de teste
 
 ### `GET /breeds/list/all` — `BreedsListAllTest`
 
@@ -186,13 +171,10 @@ mvn clean test
 ### Executar apenas um grupo de testes
 
 ```bash
-# Somente /breeds/list/all
 mvn clean test -Dtest=BreedsListAllTest
 
-# Somente /breed/{breed}/images
 mvn clean test -Dtest=BreedImagesTest
 
-# Somente /breeds/image/random
 mvn clean test -Dtest=RandomImageTest
 ```
 
@@ -217,12 +199,10 @@ allure serve target/allure-results
 
 ```bash
 mvn clean test allure:report
-# Relatório em: target/site/allure-maven-plugin/index.html
 ```
 
 O relatório Allure exibe:
 - Dashboard com taxa de aprovação/falha
-- Testes organizados por **Epic → Feature → Story**
 - Request/Response completos de cada teste
 - Tempo de execução por teste
 - Severidade e histórico de execuções
@@ -240,26 +220,4 @@ O projeto inclui pipeline GitHub Actions (`.github/workflows/ci.yml`) que:
 5. **Publica** artefatos (results, report, logs) na aba **Actions → Artifacts**
 6. **Deploy** do relatório HTML no GitHub Pages (branch `main`)
 
-Para habilitar o GitHub Pages, vá em:  
-`Settings → Pages → Source: Deploy from a branch → gh-pages`
-
 ---
-
-## Decisões Técnicas
-
-| Decisão | Justificativa |
-|---|---|
-| **RestAssured** | DSL fluente e madura para testes de API REST em Java, fácil integração com Allure |
-| **TestNG** | Suporte nativo a `@DataProvider`, `SoftAssert`, `@BeforeSuite` e suites XML |
-| **Allure** | Relatórios interativos com rastreabilidade completa (request/response por teste) |
-| **SoftAssert** | Permite acumular múltiplas falhas num único teste sem interromper na primeira |
-| **Data-Driven (TC-BRI-06)** | Testa múltiplas raças com o mesmo código, evitando duplicação e aumentando cobertura |
-| **BaseTest** | Centraliza configuração do RestAssured — alteração de base URL/headers em um único lugar |
-| **ApiConstants** | Elimina magic strings; facilita manutenção quando endpoints ou valores mudam |
-
----
-
-## Contato
-
-Desenvolvido como parte do processo seletivo de QA Sênior.  
-Dúvidas técnicas: abra uma *issue* no repositório.
