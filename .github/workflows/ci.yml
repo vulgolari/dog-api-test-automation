@@ -6,9 +6,8 @@ on:
   pull_request:
     branches: [ "main", "master" ]
   schedule:
-    # Executa diariamente às 06:00 UTC para monitoramento contínuo da API
     - cron: '0 6 * * *'
-  workflow_dispatch:   # Permite execução manual
+  workflow_dispatch:
 
 jobs:
   test:
@@ -56,11 +55,3 @@ jobs:
           name: test-logs
           path: target/logs
           retention-days: 30
-
-      - name: Publish Allure Report to GitHub Pages
-        if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
-        uses: peaceiris/actions-gh-pages@v3
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: target/site/allure-maven-plugin
-          destination_dir: allure-report
