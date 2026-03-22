@@ -8,6 +8,7 @@
 [![Allure](https://img.shields.io/badge/Allure-2.25.0-yellow)](https://allurereport.org/)
 
 Suite de testes de API automatizados.
+
 Cobre os endpoints da [Dog API](https://dog.ceo/dog-api/documentation) com foco em contrato, dados, erros e performance.
 
 ---
@@ -141,7 +142,7 @@ dog-api-tests/
 ### 1. Clonar o repositório
 
 ```bash
-git clone https://github.com/<seu-usuario>/dog-api-tests.git
+git clone https://github.com/vulgolari/dog-api-tests
 cd dog-api-tests
 ```
 
