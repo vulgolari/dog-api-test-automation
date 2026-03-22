@@ -1,0 +1,22 @@
+# Maven
+target/
+*.class
+*.jar
+!*-sources.jar
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.eclipse
+
+# Allure
+allure-results/
+allure-report/
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
